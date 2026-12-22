@@ -25,7 +25,7 @@ export default function Header() {
             {auth?.user ? (
               <Link href="/dashboard" className="btn btn-outline btn-sm">Dashboard</Link>
             ) : (
-              <a href="/login" className="btn btn-outline btn-sm">Login</a>
+              <Link href="/login" className="btn btn-outline btn-sm">Login</Link>
             )}
             <Link href="/admissions" className="btn btn-accent btn-sm">Apply Now</Link>
             <button className="menu-toggle" aria-label="Menu" onClick={() => setOpen(!open)}>☰</button>

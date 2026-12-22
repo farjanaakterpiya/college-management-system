@@ -12,11 +12,15 @@ export const publicLinks = [
 ];
 
 export default function Navigation({ open = false }) {
-  const { url } = usePage();
+  const { url, auth } = usePage();
   const isActive = (href) => (href === '/' ? url === '/' : url.startsWith(href));
+  const links = auth?.user
+    ? publicLinks
+    : [...publicLinks, { href: '/register', label: 'Register' }];
+
   return (
     <nav className={`nav ${open ? 'open' : ''}`}>
-      {publicLinks.map((l) => (
+      {links.map((l) => (
         <Link key={l.href} href={l.href} className={isActive(l.href) ? 'active' : ''}>{l.label}</Link>
       ))}
     </nav>

@@ -5,12 +5,14 @@ import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 
-export default function Register() {
+export default function Register({ departments = [] }) {
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
         email: '',
         password: '',
         password_confirmation: '',
+        role: 'student',
+        department_id: '',
     });
 
     const submit = (e) => {
@@ -101,6 +103,44 @@ export default function Register() {
                         className="mt-2"
                     />
                 </div>
+
+                <div className="mt-4">
+                    <InputLabel htmlFor="role" value="Register as" />
+                    <select
+                        id="role"
+                        name="role"
+                        value={data.role}
+                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        onChange={(e) => setData('role', e.target.value)}
+                        required
+                    >
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                    </select>
+                    <InputError message={errors.role} className="mt-2" />
+                </div>
+
+                {data.role === 'teacher' && (
+                    <div className="mt-4">
+                        <InputLabel htmlFor="department_id" value="Department" />
+                        <select
+                            id="department_id"
+                            name="department_id"
+                            value={data.department_id}
+                            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            onChange={(e) => setData('department_id', e.target.value)}
+                            required
+                        >
+                            <option value="">Select department</option>
+                            {departments.map((department) => (
+                                <option key={department.id} value={department.id}>
+                                    {department.name}
+                                </option>
+                            ))}
+                        </select>
+                        <InputError message={errors.department_id} className="mt-2" />
+                    </div>
+                )}
 
                 <div className="mt-4 flex items-center justify-end">
                     <Link

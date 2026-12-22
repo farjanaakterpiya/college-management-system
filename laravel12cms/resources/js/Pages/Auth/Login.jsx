@@ -90,6 +90,13 @@ export default function Login({ status, canResetPassword }) {
                         </Link>
                     )}
 
+                    <Link
+                        href={route('register')}
+                        className="ms-4 text-sm text-gray-600 underline hover:text-gray-900"
+                    >
+                        Register
+                    </Link>
+
                     <PrimaryButton className="ms-4" disabled={processing}>
                         Log in
                     </PrimaryButton>

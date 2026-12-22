@@ -26,7 +26,11 @@ export default function DashboardLayout({ title, children }) {
   const { auth, college } = page.props;
   const url = page.url;
   const [open, setOpen] = useState(false);
-  const role = auth?.user?.role || 'student';
+  const accountRole = auth?.user?.role;
+  const validRoles = ['admin', 'teacher', 'student'];
+  const role = validRoles.includes(accountRole)
+    ? accountRole
+    : (url.startsWith('/admin') ? 'admin' : url.startsWith('/teacher') ? 'teacher' : 'student');
   const items = menus[role] || menus.student;
   const initials = (auth?.user?.name || 'U').split(' ').map((s) => s[0]).slice(0, 2).join('').toUpperCase();
   const isActive = (href) => (['/admin', '/teacher', '/student'].includes(href) ? url === href : url.startsWith(href));
